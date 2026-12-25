@@ -1,8 +1,10 @@
 <img src="src/main/resources/assets/challenge-core/icon.png" width="128" align="right" alt="Logo: a grass block split by lava">
 
-# Challenge Core
+# Panic's Challenges Core
 
 The shared part of the challenge mods. It turns challenges on and off, remembers which player each one affects, and shows that at the top right of the screen.
+
+Inside the game and in code it is called `challenge-core`.
 
 You don't install it yourself. It is packed inside each challenge mod, and the game loads the newest copy once.
 
@@ -60,7 +62,9 @@ Needs Java 25. `./gradlew publish` puts it in `build/repo`. Copy the contents of
 
 ```groovy
 repositories { maven { url = file("libs") } }
-dependencies { implementation include("dev.challengecore:challenge-core:1.1.0") }
+dependencies { implementation include("dev.challengecore:challenge-core:1.1.1") }
 ```
 
-MIT license, see [LICENSE.txt](LICENSE.txt).
+## License
+
+[MIT](LICENSE.txt). You can freely use, copy, change and share this code, also in your own mods, modpacks and videos. In return, credit it with a link to this repository: <https://github.com/navaneethkrishna30/panics-challenges-core>. The license text has that link, so keep the text with every copy.

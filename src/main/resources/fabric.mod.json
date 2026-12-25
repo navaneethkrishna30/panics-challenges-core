@@ -2,11 +2,16 @@
   "schemaVersion": 1,
   "id": "challenge-core",
   "version": "${version}",
-  "name": "Challenge Core",
+  "name": "Panic's Challenges Core",
   "description": "Starts and stops challenge mods, tracks which player each one affects, and shows it at the top right.",
   "authors": [
     "Nav"
   ],
+  "contact": {
+    "homepage": "https://github.com/navaneethkrishna30/panics-challenges-core",
+    "sources": "https://github.com/navaneethkrishna30/panics-challenges-core",
+    "issues": "https://github.com/navaneethkrishna30/panics-challenges-core/issues"
+  },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
