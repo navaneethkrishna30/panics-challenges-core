@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "challenge-core",
+  "version": "${version}",
+  "name": "Challenge Core",
+  "description": "Starts and stops challenge mods, tracks which player each one affects, and shows it at the top right.",
+  "authors": [
+    "Nav"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.challengecore.ChallengeCore"
+    ],
+    "client": [
+      "dev.challengecore.client.ClientChallenges"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "fabric-api": "*",
+    "minecraft": ">=26.3"
+  },
+  "icon": "assets/challenge-core/icon.png"
+}

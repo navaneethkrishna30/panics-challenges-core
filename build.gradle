@@ -1,0 +1,48 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = 'dev.challengecore'
+base { archivesName = 'challenge-core' }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        "challenge-core" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 25
+}
+
+jar { from("LICENSE.txt") }
+// gradlew publish puts it in build/repo. Challenge mods keep a copy of that folder as libs.
+publishing {
+    publications {
+        mod(MavenPublication) {
+            artifactId = "challenge-core"
+            from components.java
+        }
+    }
+    repositories {
+        maven { url = layout.buildDirectory.dir("repo") }
+    }
+}
